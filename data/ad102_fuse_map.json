@@ -1,0 +1,410 @@
+{
+  "die": {
+    "name": "AD102",
+    "arch": "Ada Lovelace",
+    "pmc_boot_0": 421527713,
+    "gpc": 12,
+    "tpc_per_gpc": 6,
+    "sm_per_tpc": 2,
+    "cuda_per_sm": 128,
+    "fbp": 6,
+    "bits_per_fbp": 64,
+    "gb_per_fbp": 4,
+    "ltc_per_fbp": 2,
+    "l2slice_per_fbp": 8,
+    "mb_per_l2slice": 2,
+    "rop_partitions_per_gpc": 2,
+    "rops_per_partition": 8
+  },
+  "device_ids": {
+    "0x2684": "GeForce RTX 4090 (AD102)",
+    "0x2689": "GeForce RTX 4070 Ti SUPER (AD102 variant)",
+    "0x2705": "GeForce RTX 4070 Ti SUPER (AD103 variant) - different die"
+  },
+  "fuse_window": [
+    "0x00820000",
+    "0x00826000"
+  ],
+  "name_provenance": "register names from a decoded GA102 dev_fuse.h header published in Aubrey3281/90hx-vfi (artifacts/maps/ga102_fuse_map.json); AD102 offsets confirmed by 5-sample differential + spec reconstruction",
+  "scalars": {
+    "OPT_PCIE_DEVIDA": {
+      "offset": "0x008204D8",
+      "width_bits": 16,
+      "unit": "pci device id",
+      "confidence": "validated"
+    },
+    "OPT_PCIE_DEVIDB": {
+      "offset": "0x0082056C",
+      "width_bits": 16,
+      "unit": "pci device id alt",
+      "confidence": "validated"
+    },
+    "OPT_PDI_0": {
+      "offset": "0x00820344",
+      "width_bits": 32,
+      "unit": "die id low",
+      "confidence": "named"
+    },
+    "OPT_PDI_1": {
+      "offset": "0x00820348",
+      "width_bits": 32,
+      "unit": "die id high",
+      "confidence": "named"
+    },
+    "OPT_GPC_DISABLE": {
+      "offset": "0x00820350",
+      "width_bits": 12,
+      "unit": "gpc",
+      "confidence": "validated"
+    },
+    "OPT_FBP_DISABLE": {
+      "offset": "0x00820364",
+      "width_bits": 6,
+      "unit": "fbp",
+      "confidence": "validated"
+    },
+    "OPT_FBIO_DISABLE": {
+      "offset": "0x0082036C",
+      "width_bits": 6,
+      "unit": "fbp",
+      "confidence": "validated"
+    },
+    "OPT_LTC_DISABLE": {
+      "offset": "0x008202C4",
+      "width_bits": 12,
+      "unit": "ltc",
+      "confidence": "validated"
+    },
+    "OPT_ROP_DISABLE": {
+      "offset": "0x00821108",
+      "width_bits": 24,
+      "unit": "rop part",
+      "confidence": "validated"
+    },
+    "OPT_ZCULL_DISABLE": {
+      "offset": "0x0082035C",
+      "width_bits": 12,
+      "unit": "gpc",
+      "confidence": "named"
+    },
+    "OPT_PES_DISABLE": {
+      "offset": "0x00820690",
+      "width_bits": 0,
+      "unit": "pes",
+      "confidence": "named"
+    },
+    "OPT_PCIE_LANE_DISABLE": {
+      "offset": "0x00820394",
+      "width_bits": 0,
+      "unit": "lane",
+      "confidence": "named"
+    },
+    "STATUS_OPT_GPC": {
+      "offset": "0x00820C1C",
+      "width_bits": 12,
+      "unit": "gpc",
+      "confidence": "validated"
+    },
+    "STATUS_OPT_FBP": {
+      "offset": "0x00820D38",
+      "width_bits": 6,
+      "unit": "fbp",
+      "confidence": "validated"
+    },
+    "STATUS_OPT_FBIO": {
+      "offset": "0x00820C14",
+      "width_bits": 6,
+      "unit": "fbp",
+      "confidence": "validated"
+    },
+    "OPT_GPC_DEFECTIVE": {
+      "offset": "0x008205C4",
+      "width_bits": 12,
+      "unit": "gpc",
+      "confidence": "validated"
+    },
+    "OPT_FBP_DEFECTIVE": {
+      "offset": "0x008205CC",
+      "width_bits": 6,
+      "unit": "fbp",
+      "confidence": "named"
+    },
+    "OPT_FBIO_DEFECTIVE": {
+      "offset": "0x008205D4",
+      "width_bits": 6,
+      "unit": "fbp",
+      "confidence": "named"
+    },
+    "OPT_LTC_DEFECTIVE": {
+      "offset": "0x008205E8",
+      "width_bits": 12,
+      "unit": "ltc",
+      "confidence": "named"
+    },
+    "OPT_ROP_DEFECTIVE": {
+      "offset": "0x00821114",
+      "width_bits": 24,
+      "unit": "rop part",
+      "confidence": "validated"
+    },
+    "OPT_PES_DEFECTIVE": {
+      "offset": "0x00820698",
+      "width_bits": 0,
+      "unit": "pes",
+      "confidence": "named"
+    },
+    "OPT_GPC_DISABLE_CP": {
+      "offset": "0x0082022C",
+      "width_bits": 12,
+      "unit": "gpc",
+      "confidence": "validated"
+    },
+    "OPT_FBP_DISABLE_CP": {
+      "offset": "0x00820234",
+      "width_bits": 6,
+      "unit": "fbp",
+      "confidence": "validated"
+    },
+    "OPT_FBIO_DISABLE_CP": {
+      "offset": "0x00820460",
+      "width_bits": 6,
+      "unit": "fbp",
+      "confidence": "named"
+    },
+    "OPT_LTC_DISABLE_CP": {
+      "offset": "0x008202E4",
+      "width_bits": 12,
+      "unit": "ltc",
+      "confidence": "validated"
+    },
+    "OPT_ROP_DISABLE_CP": {
+      "offset": "0x00821110",
+      "width_bits": 24,
+      "unit": "rop part",
+      "confidence": "validated"
+    },
+    "EN_SW_OVERRIDE": {
+      "offset": "0x00820040",
+      "width_bits": 1,
+      "unit": "flag",
+      "confidence": "named"
+    },
+    "ENABLE_FUSE_PROGRAM_STATUS": {
+      "offset": "0x00820078",
+      "width_bits": 1,
+      "unit": "flag",
+      "confidence": "named"
+    },
+    "DISABLE_SW_OVERRIDE_STATUS": {
+      "offset": "0x00820084",
+      "width_bits": 1,
+      "unit": "flag",
+      "confidence": "named"
+    },
+    "OPT_FEATURE_FUSES_OVERRIDE_DISABLE": {
+      "offset": "0x008203F0",
+      "width_bits": 1,
+      "unit": "flag",
+      "confidence": "named"
+    },
+    "OPT_SECURE_FUSE_WDATA_WR_SECURE": {
+      "offset": "0x0082048C",
+      "width_bits": 1,
+      "unit": "flag",
+      "confidence": "named"
+    }
+  },
+  "arrays": {
+    "OPT_TPC_GPCn_DISABLE": {
+      "width_bits": 6,
+      "confidence": "validated for GPC0-7 and GPC10-11; GPC8/GPC9 NOT LOCATED",
+      "note": "GPC10/11 relocated to 0x820BA0/0x820BA4 because GA10x uses 0x820788/0x82078C for RECONFIG",
+      "per_index": {
+        "0": "0x00820760",
+        "1": "0x00820764",
+        "2": "0x00820768",
+        "3": "0x0082076C",
+        "4": "0x00820770",
+        "5": "0x00820774",
+        "6": "0x00820778",
+        "7": "0x0082077C",
+        "8": null,
+        "9": null,
+        "10": "0x00820BA0",
+        "11": "0x00820BA4"
+      }
+    },
+    "STATUS_OPT_TPC_GPCn": {
+      "width_bits": 6,
+      "confidence": "validated",
+      "note": "new 12-wide array appended to the STATUS_OPT block, which ends at STATUS_OPT_FB_CONFIG 0x820C34 on GA102; this is the effective post-resolution view and is what reproduces the shipping SM count",
+      "per_index": {
+        "0": "0x00820C38",
+        "1": "0x00820C3C",
+        "2": "0x00820C40",
+        "3": "0x00820C44",
+        "4": "0x00820C48",
+        "5": "0x00820C4C",
+        "6": "0x00820C50",
+        "7": "0x00820C54",
+        "8": "0x00820C58",
+        "9": "0x00820C5C",
+        "10": "0x00820C60",
+        "11": "0x00820C64"
+      }
+    },
+    "OPT_TPC_GPCn_DEFECTIVE": {
+      "width_bits": 6,
+      "confidence": "GA102 names GPC0-6 only; GPC7-11 NOT LOCATED on AD102",
+      "note": "",
+      "per_index": {
+        "0": "0x008205C8",
+        "1": "0x00820508",
+        "2": "0x0082050C",
+        "3": "0x00820514",
+        "4": "0x00820564",
+        "5": "0x008205AC",
+        "6": "0x00820B84",
+        "7": null,
+        "8": null,
+        "9": null,
+        "10": null,
+        "11": null
+      }
+    },
+    "OPT_TPC_GPCn_DISABLE_CP": {
+      "width_bits": 6,
+      "confidence": "GA102 names GPC0-6 only; GPC7-11 NOT LOCATED on AD102",
+      "note": "chip-probe (wafer test) disable",
+      "per_index": {
+        "0": "0x00820230",
+        "1": "0x00820504",
+        "2": "0x008205F4",
+        "3": "0x008205A0",
+        "4": "0x008204C4",
+        "5": "0x008204CC",
+        "6": "0x00820B8C",
+        "7": null,
+        "8": null,
+        "9": null,
+        "10": null,
+        "11": null
+      }
+    },
+    "OPT_TPC_GPCn_RECONFIG": {
+      "width_bits": 6,
+      "confidence": "GA102 names GPC0-6 only; GPC7-11 NOT LOCATED on AD102",
+      "note": "",
+      "per_index": {
+        "0": "0x00820788",
+        "1": "0x0082078C",
+        "2": "0x00820790",
+        "3": "0x00820794",
+        "4": "0x00820798",
+        "5": "0x0082079C",
+        "6": "0x00820B94",
+        "7": null,
+        "8": null,
+        "9": null,
+        "10": null,
+        "11": null
+      }
+    },
+    "OPT_L2SLICE_FBPn_DISABLE": {
+      "width_bits": 8,
+      "confidence": "validated",
+      "note": "reproduces the shipping L2 size exactly at 2 MB per slice",
+      "per_index": {
+        "0": "0x00821200",
+        "1": "0x00821204",
+        "2": "0x00821208",
+        "3": "0x0082120C",
+        "4": "0x00821210",
+        "5": "0x00821214"
+      }
+    },
+    "OPT_L2SLICE_FBPn_DISABLE_CP": {
+      "width_bits": 8,
+      "confidence": "named",
+      "note": "",
+      "per_index": {
+        "0": "0x00821220",
+        "1": "0x00821224",
+        "2": "0x00821228",
+        "3": "0x0082122C",
+        "4": "0x00821230",
+        "5": "0x00821234"
+      }
+    },
+    "OPT_L2SLICE_FBPn_DEFECTIVE": {
+      "width_bits": 8,
+      "confidence": "named",
+      "note": "",
+      "per_index": {
+        "0": "0x00821240",
+        "1": "0x00821244",
+        "2": "0x00821248",
+        "3": "0x0082124C",
+        "4": "0x00821250",
+        "5": "0x00821254"
+      }
+    },
+    "AD102_PERGPC_0x820DBC": {
+      "width_bits": 3,
+      "confidence": "inferred",
+      "note": "3 bits/GPC; no GA102 header name; tracks OPT_GPC_DISABLE one-for-one on all 5 samples",
+      "per_index": {
+        "0": "0x00820DBC",
+        "1": "0x00820DC0",
+        "2": "0x00820DC4",
+        "3": "0x00820DC8",
+        "4": "0x00820DCC",
+        "5": "0x00820DD0",
+        "6": "0x00820DD4",
+        "7": "0x00820DD8",
+        "8": "0x00820DDC",
+        "9": "0x00820DE0",
+        "10": "0x00820DE4",
+        "11": "0x00820DE8"
+      }
+    },
+    "AD102_PERGPC_0x822200": {
+      "width_bits": 3,
+      "confidence": "inferred",
+      "note": "3 bits/GPC; no GA102 header name; tracks OPT_GPC_DISABLE one-for-one on all 5 samples",
+      "per_index": {
+        "0": "0x00822200",
+        "1": "0x00822204",
+        "2": "0x00822208",
+        "3": "0x0082220C",
+        "4": "0x00822210",
+        "5": "0x00822214",
+        "6": "0x00822218",
+        "7": "0x0082221C",
+        "8": "0x00822220",
+        "9": "0x00822224",
+        "10": "0x00822228",
+        "11": "0x0082222C"
+      }
+    },
+    "AD102_PERGPC_0x822880": {
+      "width_bits": 2,
+      "confidence": "inferred",
+      "note": "2 bits/GPC; no GA102 header name; tracks OPT_GPC_DISABLE one-for-one on all 5 samples",
+      "per_index": {
+        "0": "0x00822880",
+        "1": "0x00822884",
+        "2": "0x00822888",
+        "3": "0x0082288C",
+        "4": "0x00822890",
+        "5": "0x00822894",
+        "6": "0x00822898",
+        "7": "0x0082289C",
+        "8": "0x008228A0",
+        "9": "0x008228A4",
+        "10": "0x008228A8",
+        "11": "0x008228AC"
+      }
+    }
+  }
+}

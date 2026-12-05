@@ -1,0 +1,115 @@
+==============================================================================
+ad102_card_2684_11f4f20547d6443b.json
+  GeForce RTX 4090 (AD102)   board partner: ASUS (0x1043:0x88e6)
+  nvidia-smi : NVIDIA GeForce RTX 4090, 95.02.3C.80.13, 00000000:01:00.0
+  PMC_BOOT_0 : 0x192000A1   rev 0xa1   PDI 11f4f20547d6443b
+  PTOP       : {'GPC': 12, 'TPC_PER_GPC': 6, 'FBP': 6, 'FBPA': 6}  (full die 12 GPC x 6 TPC, 6 FBP)
+
+  floorsweep
+    OPT_GPC_DISABLE      0x004  [2]   -> 11/12 GPC on
+    OPT_FBP_DISABLE      0x000  []   -> 6/6 FBP on
+    STATUS_OPT_TPC_GPCn  01 01 3F 00 00 00 00 00 00 00 00 00   -> 64/72 TPC on
+    OPT_TPC_GPCn_DISABLE 00 00 3F 00 00 00 00 00 -- -- 00 00
+    OPT_L2SLICE_FBPn_DIS 81 42 24 18 81 42   -> 36/48 slices on
+
+  configuration reconstructed from fuses alone
+    SM 128   CUDA 16384   bus 384-bit   VRAM 24 GB   L2 72 MB   ROP 176
+    self-check: matches the published shipping spec exactly
+
+  defect / chip-probe markers that are non-zero
+    OPT_GPC_DEFECTIVE                  0x00000004   1 bit(s) set
+    OPT_GPC_DISABLE_CP                 0x00000004   1 bit(s) set
+    OPT_ROP_DEFECTIVE                  0x00000030   2 bit(s) set
+    OPT_ROP_DISABLE_CP                 0x00000030   2 bit(s) set
+    OPT_TPC_GPC0_RECONFIG              0x00000001   1 bit(s) set
+    OPT_TPC_GPC1_RECONFIG              0x00000001   1 bit(s) set
+    OPT_TPC_GPC2_DEFECTIVE             0x0000003F   6 bit(s) set
+    OPT_TPC_GPC2_DISABLE_CP            0x0000003F   6 bit(s) set
+==============================================================================
+ad102_card_2684_81ca2510396e975d.json
+  GeForce RTX 4090 (AD102)   board partner: MSI (0x1462:0x510b)
+  nvidia-smi : NVIDIA GeForce RTX 4090, 95.02.3C.C0.5F, 00000000:03:00.0
+  PMC_BOOT_0 : 0x192000A1   rev 0xa1   PDI 81ca2510396e975d
+  PTOP       : {'GPC': 12, 'TPC_PER_GPC': 6, 'FBP': 6, 'FBPA': 6}  (full die 12 GPC x 6 TPC, 6 FBP)
+
+  floorsweep
+    OPT_GPC_DISABLE      0x400  [10]   -> 11/12 GPC on
+    OPT_FBP_DISABLE      0x000  []   -> 6/6 FBP on
+    STATUS_OPT_TPC_GPCn  01 00 02 00 00 00 00 00 00 00 3F 00   -> 64/72 TPC on
+    OPT_TPC_GPCn_DISABLE 00 00 02 00 00 00 00 00 -- -- 3F 00
+    OPT_L2SLICE_FBPn_DIS 81 42 24 18 81 42   -> 36/48 slices on
+
+  configuration reconstructed from fuses alone
+    SM 128   CUDA 16384   bus 384-bit   VRAM 24 GB   L2 72 MB   ROP 176
+    self-check: matches the published shipping spec exactly
+
+  defect / chip-probe markers that are non-zero
+    OPT_GPC_DEFECTIVE                  0x00000400   1 bit(s) set
+    OPT_L2SLICE_FBP5_DEFECTIVE         0x00000002   1 bit(s) set
+    OPT_L2SLICE_FBP5_DISABLE_CP        0x00000002   1 bit(s) set
+    OPT_ROP_DEFECTIVE                  0x00300000   2 bit(s) set
+    OPT_TPC_GPC0_RECONFIG              0x00000001   1 bit(s) set
+    OPT_TPC_GPC2_DEFECTIVE             0x00000002   1 bit(s) set
+    OPT_TPC_GPC2_DISABLE_CP            0x00000002   1 bit(s) set
+==============================================================================
+ad102_card_2689_555ad7c7fa69c767.json
+  GeForce RTX 4070 Ti SUPER (AD102 variant)   board partner: ZOTAC (0x19da:0x7675)
+  nvidia-smi : NVIDIA GeForce RTX 4070 Ti SUPER, 95.02.6C.00.68, 00000000:65:00.0
+  PMC_BOOT_0 : 0x192000A1   rev 0xa1   PDI 555ad7c7fa69c767
+  PTOP       : {'GPC': 12, 'TPC_PER_GPC': 6, 'FBP': 6, 'FBPA': 6}  (full die 12 GPC x 6 TPC, 6 FBP)
+
+  floorsweep
+    OPT_GPC_DISABLE      0x03F  [0,1,2,3,4,5]   -> 6/12 GPC on
+    OPT_FBP_DISABLE      0x030  [4,5]   -> 4/6 FBP on
+    STATUS_OPT_TPC_GPCn  3F 3F 3F 3F 3F 3F 01 01 01 00 00 00   -> 33/72 TPC on
+    OPT_TPC_GPCn_DISABLE 3F 3F 3F 3F 3F 3F 01 01 -- -- 00 00
+    OPT_L2SLICE_FBPn_DIS 81 42 24 18 FF FF   -> 24/48 slices on
+
+  configuration reconstructed from fuses alone
+    SM 66   CUDA 8448   bus 256-bit   VRAM 16 GB   L2 48 MB   ROP 96
+    self-check: matches the published shipping spec exactly
+
+  defect / chip-probe markers that are non-zero
+    (none readable)
+==============================================================================
+ad102_card_2689_d24591b4fde0bfa1.json
+  GeForce RTX 4070 Ti SUPER (AD102 variant)   board partner: ZOTAC (0x19da:0x7675)
+  nvidia-smi : NVIDIA GeForce RTX 4070 Ti SUPER, 95.02.6C.00.68, 00000000:01:00.0
+  PMC_BOOT_0 : 0x192000A1   rev 0xa1   PDI d24591b4fde0bfa1
+  PTOP       : {'GPC': 12, 'TPC_PER_GPC': 6, 'FBP': 6, 'FBPA': 6}  (full die 12 GPC x 6 TPC, 6 FBP)
+
+  floorsweep
+    OPT_GPC_DISABLE      0x81F  [0,1,2,3,4,11]   -> 6/12 GPC on
+    OPT_FBP_DISABLE      0x030  [4,5]   -> 4/6 FBP on
+    STATUS_OPT_TPC_GPCn  3F 3F 3F 3F 3F 01 01 01 00 00 00 3F   -> 33/72 TPC on
+    OPT_TPC_GPCn_DISABLE 3F 3F 3F 3F 3F 01 01 00 -- -- 00 3F
+    OPT_L2SLICE_FBPn_DIS 81 42 24 18 FF FF   -> 24/48 slices on
+
+  configuration reconstructed from fuses alone
+    SM 66   CUDA 8448   bus 256-bit   VRAM 16 GB   L2 48 MB   ROP 96
+    self-check: matches the published shipping spec exactly
+
+  defect / chip-probe markers that are non-zero
+    (none readable)
+==============================================================================
+ad102_card_2689_da51b00822ae7233.json
+  GeForce RTX 4070 Ti SUPER (AD102 variant)   board partner: Gigabyte (0x1458:0x4162)
+  nvidia-smi : NVIDIA GeForce RTX 4070 Ti SUPER, 95.02.6C.00.32, 00000000:01:00.0
+  PMC_BOOT_0 : 0x192000A1   rev 0xa1   PDI da51b00822ae7233
+  PTOP       : {'GPC': 12, 'TPC_PER_GPC': 6, 'FBP': 6, 'FBPA': 6}  (full die 12 GPC x 6 TPC, 6 FBP)
+
+  floorsweep
+    OPT_GPC_DISABLE      0x03F  [0,1,2,3,4,5]   -> 6/12 GPC on
+    OPT_FBP_DISABLE      0x00C  [2,3]   -> 4/6 FBP on
+    STATUS_OPT_TPC_GPCn  3F 3F 3F 3F 3F 3F 01 01 01 00 00 00   -> 33/72 TPC on
+    OPT_TPC_GPCn_DISABLE 3F 3F 3F 3F 3F 3F 01 01 -- -- 00 00
+    OPT_L2SLICE_FBPn_DIS 81 42 FF FF 24 18   -> 24/48 slices on
+
+  configuration reconstructed from fuses alone
+    SM 66   CUDA 8448   bus 256-bit   VRAM 16 GB   L2 48 MB   ROP 96
+    self-check: matches the published shipping spec exactly
+
+  defect / chip-probe markers that are non-zero
+    OPT_FBP_DISABLE_CP                 0x00000008   1 bit(s) set
+    OPT_L2SLICE_FBP3_DISABLE_CP        0x000000FF   8 bit(s) set
+    OPT_LTC_DISABLE_CP                 0x000000C0   2 bit(s) set
