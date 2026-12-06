@@ -176,6 +176,13 @@ offsets, the 12-GPC extension, the relocations and all five samples here are
 this repository's own work. Further prior art in
 [`docs/references.md`](docs/references.md).
 
+**Provenance / independence.** That upstream `ga102_fuse_map.json` is described
+by its own authors as derived from a leaked NVIDIA SDK header, and this
+repository does **not** import it. Only the field *names* (labels) follow the
+GA102 convention; every *value* here is independently measured from this
+repository's own read-only BAR0 dumps and reproduced by the scripts. The content
+stands on the measured data alone — the names are labels, not imported content.
+
 ## License
 
 MIT for the code and documentation. The dumps in `data/` are measurements of

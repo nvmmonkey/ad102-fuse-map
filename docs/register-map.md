@@ -14,6 +14,12 @@ offset listed as `validated` or `named` behaves on AD102 exactly as the GA102
 name predicts. NVIDIA publishes no Ada equivalent, and a search of GitHub found
 no AD102 fuse map, so the AD102-specific offsets below appear to be new.
 
+The upstream `ga102_fuse_map.json` is described by its own authors as derived
+from a leaked NVIDIA SDK header; it is **not** imported here. Only the naming
+convention is followed — every value in this repository is independently
+measured from the read-only dumps in [`../data/`](../data/) and reproduced by
+the scripts, so the content rests on the measured data, not on any derived map.
+
 **Confidence levels.**
 
 | level | meaning |
