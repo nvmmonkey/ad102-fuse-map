@@ -164,6 +164,27 @@ and do not pay a premium on that basis.**
 Settling this needs more samples — see the open-questions list in the
 [README](../README.md).
 
+### Update 2026-12-06 — a sixth sample (ZOTAC `0bee`) confirms reading (b)
+
+A sixth card, ZOTAC `10de:2689` PDI `0beea609...`, VBIOS `95.02.6C.00.68`, cuts
+GPC 0–5 and FBP 4,5 (66 SM / 256-bit / 16 GB, matches spec). Its chip-probe
+markers are **non-zero**:
+
+```
+OPT_FBP_DISABLE_CP           0x00000020   FBP 5
+OPT_LTC_DISABLE_CP           0x00000C00   FBP 5's two LTCs
+OPT_L2SLICE_FBP5_DISABLE_CP  0x000000FF   all 8 L2 slices of FBP 5
+```
+
+while every `*_DEFECTIVE` stays zero. This is the second `10de:2689` die (after
+the Gigabyte one, which carried the same pattern on FBP 3) to record a wafer-test
+disable on one of its two cut FBPs — and the first **ZOTAC** to do so, where the
+earlier two ZOTAC samples were clean. So a clean `*_DISABLE_CP` / `*_DEFECTIVE`
+on a ZOTAC `2689` is per-die luck, not a vendor trait; reading (b) holds and a
+zero in those registers still carries no guarantee. Four `2689` dies now: **two
+with a chip-probe FBP disable (Gigabyte FBP3, ZOTAC FBP5), two without; all four
+with `*_DEFECTIVE` = 0.** The per-SKU offset set is unchanged at 28.
+
 ## 4. Incidental observations
 
 - **One TPC per `10de:2689` die is accounted for only in `STATUS_OPT_TPC_GPCn`.**
