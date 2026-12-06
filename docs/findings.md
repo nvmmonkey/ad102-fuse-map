@@ -185,6 +185,43 @@ zero in those registers still carries no guarantee. Four `2689` dies now: **two
 with a chip-probe FBP disable (Gigabyte FBP3, ZOTAC FBP5), two without; all four
 with `*_DEFECTIVE` = 0.** The per-SKU offset set is unchanged at 28.
 
+### Update 2026-12-06 (2) — a seventh sample answers "does 2689 record `*_DEFECTIVE`?"
+
+A seventh card, ZOTAC `10de:2689` PDI `addc2931...`, VBIOS `95.02.6C.00.68`, has an
+unusual floorsweep: GPC **0,1,2,4,5,11** disabled (it keeps GPC 3 and cuts GPC 11),
+FBP 4,5 — still 66 SM / 256-bit / 16 GB. It is the **first `10de:2689` with non-zero
+`*_DEFECTIVE`**:
+
+```
+OPT_GPC_DEFECTIVE       0x00000800   GPC 11
+OPT_ROP_DEFECTIVE       0x00C00000   GPC 11's two ROP partitions
+OPT_TPC_GPC4_DEFECTIVE  0x00000020   one TPC in GPC 4
+OPT_TPC_GPC5_DEFECTIVE  0x00000020   one TPC in GPC 5
+```
+
+with coherent `_DISABLE_CP` mirrors, plus `OPT_FBP_DISABLE_CP = 0x10` (FBP 4).
+
+So the earlier open question is answered: **the `10de:2689` binning flow does
+populate `*_DEFECTIVE` when a unit is genuinely defective.** That refines reading
+(b): a zero there is no longer "the flow may never record" — the flow *does*
+record. On the cards whose cut FBP carries `DISABLE_CP` but **not** `DEFECTIVE`
+(Gigabyte FBP3, ZOTAC-0bee FBP5), that absence now leans toward **product
+segmentation of healthy silicon** rather than a defect — the reading one expects
+when NVIDIA bins a whole AD102 down to a 4070 Ti SUPER.
+
+Caveat, stated honestly: the defects recorded here are **compute units** (GPC /
+ROP / TPC). `OPT_FBP_DEFECTIVE` has still never been observed non-zero on *any*
+sample, 4090 included, so defect-vs-segmentation for a **memory partition
+specifically** is not fully closed — but with defects demonstrably recorded
+elsewhere on the same SKU, "the cut FBPs are segmented, not broken" is now the
+better-supported reading.
+
+Diff across all seven: identical 591, **per-SKU 22** (down from 28 — the six
+defect / `_DISABLE_CP` offsets this die sets are no longer 4090-only), per-chip
+212. Five distinct `2689` dies now: `*_DEFECTIVE` zero on four, non-zero on this
+one; a cut-FBP `*_DISABLE_CP` on three of five (Gigabyte FBP3, ZOTAC-0bee FBP5,
+this card's FBP4).
+
 ## 4. Incidental observations
 
 - **One TPC per `10de:2689` die is accounted for only in `STATUS_OPT_TPC_GPCn`.**
