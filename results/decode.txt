@@ -52,6 +52,28 @@ ad102_card_2684_81ca2510396e975d.json
     OPT_TPC_GPC2_DEFECTIVE             0x00000002   1 bit(s) set
     OPT_TPC_GPC2_DISABLE_CP            0x00000002   1 bit(s) set
 ==============================================================================
+ad102_card_2689_0beea60942813401.json
+  GeForce RTX 4070 Ti SUPER (AD102 variant)   board partner: ZOTAC (0x19da:0x7675)
+  nvidia-smi : NVIDIA GeForce RTX 4070 Ti SUPER, 95.02.6C.00.68, 00000000:01:00.0
+  PMC_BOOT_0 : 0x192000A1   rev 0xa1   PDI 0beea60942813401
+  PTOP       : {'GPC': 12, 'TPC_PER_GPC': 6, 'FBP': 6, 'FBPA': 6}  (full die 12 GPC x 6 TPC, 6 FBP)
+
+  floorsweep
+    OPT_GPC_DISABLE      0x03F  [0,1,2,3,4,5]   -> 6/12 GPC on
+    OPT_FBP_DISABLE      0x030  [4,5]   -> 4/6 FBP on
+    STATUS_OPT_TPC_GPCn  3F 3F 3F 3F 3F 3F 01 01 01 00 00 00   -> 33/72 TPC on
+    OPT_TPC_GPCn_DISABLE 3F 3F 3F 3F 3F 3F 01 01 -- -- 00 00
+    OPT_L2SLICE_FBPn_DIS 81 42 24 18 FF FF   -> 24/48 slices on
+
+  configuration reconstructed from fuses alone
+    SM 66   CUDA 8448   bus 256-bit   VRAM 16 GB   L2 48 MB   ROP 96
+    self-check: matches the published shipping spec exactly
+
+  defect / chip-probe markers that are non-zero
+    OPT_FBP_DISABLE_CP                 0x00000020   1 bit(s) set
+    OPT_L2SLICE_FBP5_DISABLE_CP        0x000000FF   8 bit(s) set
+    OPT_LTC_DISABLE_CP                 0x00000C00   2 bit(s) set
+==============================================================================
 ad102_card_2689_555ad7c7fa69c767.json
   GeForce RTX 4070 Ti SUPER (AD102 variant)   board partner: ZOTAC (0x19da:0x7675)
   nvidia-smi : NVIDIA GeForce RTX 4070 Ti SUPER, 95.02.6C.00.68, 00000000:65:00.0
@@ -71,6 +93,37 @@ ad102_card_2689_555ad7c7fa69c767.json
 
   defect / chip-probe markers that are non-zero
     (none readable)
+==============================================================================
+ad102_card_2689_addc293167ea89da.json
+  GeForce RTX 4070 Ti SUPER (AD102 variant)   board partner: ZOTAC (0x19da:0x7675)
+  nvidia-smi : NVIDIA GeForce RTX 4070 Ti SUPER, 95.02.6C.00.68, 00000000:0D:00.0
+  PMC_BOOT_0 : 0x192000A1   rev 0xa1   PDI addc293167ea89da
+  PTOP       : {'GPC': 12, 'TPC_PER_GPC': 6, 'FBP': 6, 'FBPA': 6}  (full die 12 GPC x 6 TPC, 6 FBP)
+
+  floorsweep
+    OPT_GPC_DISABLE      0x837  [0,1,2,4,5,11]   -> 6/12 GPC on
+    OPT_FBP_DISABLE      0x030  [4,5]   -> 4/6 FBP on
+    STATUS_OPT_TPC_GPCn  3F 3F 3F 01 3F 3F 01 01 00 00 00 3F   -> 33/72 TPC on
+    OPT_TPC_GPCn_DISABLE 3F 3F 3F 01 3F 3F 01 00 -- -- 00 3F
+    OPT_L2SLICE_FBPn_DIS 81 42 24 18 FF FF   -> 24/48 slices on
+
+  configuration reconstructed from fuses alone
+    SM 66   CUDA 8448   bus 256-bit   VRAM 16 GB   L2 48 MB   ROP 96
+    self-check: matches the published shipping spec exactly
+
+  defect / chip-probe markers that are non-zero
+    OPT_FBP_DISABLE_CP                 0x00000010   1 bit(s) set
+    OPT_GPC_DEFECTIVE                  0x00000800   1 bit(s) set
+    OPT_GPC_DISABLE_CP                 0x00000800   1 bit(s) set
+    OPT_L2SLICE_FBP4_DISABLE_CP        0x000000FF   8 bit(s) set
+    OPT_L2SLICE_FBP5_DISABLE_CP        0x00000001   1 bit(s) set
+    OPT_LTC_DISABLE_CP                 0x00000300   2 bit(s) set
+    OPT_ROP_DEFECTIVE                  0x00C00000   2 bit(s) set
+    OPT_ROP_DISABLE_CP                 0x00C00000   2 bit(s) set
+    OPT_TPC_GPC4_DEFECTIVE             0x00000020   1 bit(s) set
+    OPT_TPC_GPC4_DISABLE_CP            0x00000020   1 bit(s) set
+    OPT_TPC_GPC5_DEFECTIVE             0x00000020   1 bit(s) set
+    OPT_TPC_GPC5_DISABLE_CP            0x00000020   1 bit(s) set
 ==============================================================================
 ad102_card_2689_d24591b4fde0bfa1.json
   GeForce RTX 4070 Ti SUPER (AD102 variant)   board partner: ZOTAC (0x19da:0x7675)

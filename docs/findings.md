@@ -164,6 +164,13 @@ and do not pay a premium on that basis.**
 Settling this needs more samples — see the open-questions list in the
 [README](../README.md).
 
+> **Update (2026-12-06): settled.** The 7th die (ZOTAC, GPC 11 cut) populates
+> `OPT_GPC_DEFECTIVE` / `OPT_ROP_DEFECTIVE`, so reading (b) as stated is wrong —
+> the flow *does* write `*_DEFECTIVE`. Refined reading: **populated for
+> defect-driven cuts, zero for probe/segmentation cuts.** The "zero is not a
+> clean certificate" warning stands and is strengthened (Gigabyte = zero-DEF +
+> non-zero chip-probe). Detail in the two dated updates below.
+
 ### Update 2026-12-06 — a sixth sample (ZOTAC `0bee`) confirms reading (b)
 
 A sixth card, ZOTAC `10de:2689` PDI `0beea609...`, VBIOS `95.02.6C.00.68`, cuts

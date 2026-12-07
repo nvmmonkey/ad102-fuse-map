@@ -24,7 +24,7 @@ the scripts, so the content rests on the measured data, not on any derived map.
 
 | level | meaning |
 |---|---|
-| `validated` | the offset reproduces the published shipping spec on all five samples |
+| `validated` | the offset reproduces the published shipping spec on all seven samples |
 | `named` | carries a GA102 header name and behaves consistently, but no sample exercises it |
 | `inferred` | position and behaviour are consistent, meaning not pinned down |
 | `not located` | the field must exist on AD102 but no offset was found |
@@ -35,7 +35,7 @@ the scripts, so the content rests on the measured data, not on any derived map.
 
 | | |
 |---|---|
-| `PMC_BOOT_0` (BAR0 `0x0`) | `0x192000A1` on all five samples |
+| `PMC_BOOT_0` (BAR0 `0x0`) | `0x192000A1` on all seven samples |
 | GPC | 12 |
 | TPC per GPC | 6 (72 TPC, 144 SM, 18432 CUDA) |
 | FBP | 6 × 64-bit = 384-bit, 24 GB |
@@ -85,7 +85,7 @@ and is what matches the shipping configuration.
 Fuse-controller state, reported by the decoder for completeness only — this
 project does not document writing anything in this block:
 
-| offset | name | all five samples |
+| offset | name | all seven samples |
 |---|---|---|
 | `0x00820040` | `EN_SW_OVERRIDE` | `0x1` |
 | `0x00820078` | `ENABLE_FUSE_PROGRAM_STATUS` | `0x1` |
@@ -98,11 +98,16 @@ project does not document writing anything in this block:
 ### `STATUS_OPT_TPC_GPCn` — `0x00820C38 + 4n`, n = 0..11 — **validated**
 
 The authoritative view. Summing the set bits and subtracting from 72 gives the
-shipping TPC count exactly on all five samples.
+shipping TPC count exactly on all seven samples.
 
 This array is new on AD102. On GA102 the `STATUS_OPT_*` block runs
 `0x00820C00`–`0x00820C34`, ending at `STATUS_OPT_FB_CONFIG`; AD102 appends a
 12-wide TPC array immediately after it.
+
+It has a CTRL pair at `0x00820838 + 4n` (per #328): the driver writes CTRL and
+polls STATUS until equal (cf. nvgpu `tpc_gv11b.c`), so this bank is
+driver-sourced, not fuse-only. We read it only, and STATUS is what matches the
+shipping spec.
 
 ### `OPT_TPC_GPCn_DISABLE` — the raw disable fuse
 
@@ -145,23 +150,24 @@ SUPER. It also cross-checks `OPT_FBP_DISABLE`: a disabled FBP shows `0xFF` in
 its slice mask, and in the Gigabyte sample those `0xFF` entries sit at index
 2 and 3 exactly as `OPT_FBP_DISABLE = 0x0C` predicts.
 
-## Unnamed AD102 per-GPC arrays — **inferred**
+## Unnamed AD102 per-GPC arrays
 
 Three further 12-wide arrays have no GA102 header name. Each tracks
-`OPT_GPC_DISABLE` one-for-one on all five samples.
+`OPT_GPC_DISABLE` one-for-one on all seven samples. Two were identified by the
+`nv-uefi-unlocker` maintainer cross-checking this map (issue #328):
 
-| base | stride | bits set per disabled GPC | guess |
-|---|---|---|---|
-| `0x00820DBC` | 4 | `0x7` (3 bits) | per-GPC PES, sits right after `STATUS_OPT_NVLINK` at `0x00820DB8` |
-| `0x00822200` | 4 | `0x7` (3 bits) | per-GPC CPC |
-| `0x00822880` | 4 | `0x3` (2 bits) | per-GPC ROP partition, array form of `OPT_ROP_DISABLE` |
+| base | stride | bits set per disabled GPC | identity | confidence |
+|---|---|---|---|---|
+| `0x00820DBC` | 4 | `0x7` (3 bits) | per-GPC `PES_STATUS` (GA100-era), after `STATUS_OPT_NVLINK` at `0x00820DB8` | named (#328) |
+| `0x00822880` | 4 | `0x3` (2 bits) | per-GPC ROP partition, **STATUS/effective copy of `0x00822000`** under the `+0x880` Page-2 rule (`0x00822000` = sw/CTRL copy) | named (#328) |
+| `0x00822200` | 4 | `0x7` (3 bits) | per-GPC CPC (guess) | inferred |
 
 ## Reading the `0xBADFxxxx` words
 
 Roughly 4348 words in the fuse window read back `0xBADFxxxx` rather than data.
 That is NVIDIA's "priv access blocked" pattern: those words sit behind a
 privilege-level mask and are not visible to a host read at PL0. The count was
-identical on all five samples, so it is a property of the die and driver state,
+identical on all seven samples, so it is a property of the die and driver state,
 not of the card. Nothing in this map needs them.
 
 If *every* word reads `0xFFFFFFFF`, the device is in runtime suspend (D3cold).
