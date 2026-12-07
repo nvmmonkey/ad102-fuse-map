@@ -140,7 +140,7 @@ Adding a dump is cheap and the gaps are specific:
    GA102 header only names GPC 0–6. A card with a *partial* TPC cut in GPC 7–11
    and a defect marker for it would pin these down.
 2. **`OPT_TPC_GPC8_DISABLE` and `GPC9_DISABLE`.** `0x820780`/`0x820784` read 0
-   on all five samples even where `STATUS_OPT_TPC_GPC8` shows a cut, so the raw
+   on every sample even where `STATUS_OPT_TPC_GPC8` shows a cut, so the raw
    disable fuse for those two GPCs is somewhere else. This is also why one TPC
    per 4070 Ti SUPER die appears in the STATUS view but in no raw array we can
    read.
@@ -175,7 +175,7 @@ changed, and the register map is not evidence that it can.
 The register *names* come from a decoded GA102 `dev_fuse.h` hardware reference
 header published in [`Aubrey3281/90hx-vfi`](https://github.com/Aubrey3281/90hx-vfi)
 (`artifacts/maps/ga102_fuse_map.json`). That map covers Ampere GA102; the AD102
-offsets, the 12-GPC extension, the relocations and all five samples here are
+offsets, the 12-GPC extension, the relocations and all seven samples here are
 this repository's own work. Further prior art in
 [`docs/references.md`](docs/references.md).
 
